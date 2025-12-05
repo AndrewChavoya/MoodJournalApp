@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Log Your Mood{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white text-center">
+                <h3>How Are You Feeling?</h3>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fs-5">Select Your Mood</label>
+                        <select name="mood" class="form-select form-select-lg" required>
+                            <option value="">Choose a mood...</option>
+                            {% for mood, data in moods.items() %}
+                            <option value="{{ mood }}">{{ data.emoji }} {{ mood }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Journal Note (optional)</label>
+                        <textarea name="note" class="form-control" rows="3" 
+                                  placeholder="What's on your mind?"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">When Did You Feel This Way?</label>
+                        <input type="datetime-local" name="datetime" class="form-control form-control-lg"
+                               value="{{ now().strftime('%Y-%m-%dT%H:%M') }}" required>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Save Mood Entry
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
